@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ivon Agbahoungba – Finance, terrain et digital</title>
+  <meta name="description" content="Portfolio d'Ivon Agbahoungba, agent commercial, coordonnateur communal et développeur web full stack à Kandi (Bénin).">
+  <meta name="theme-color" content="#0E2B1C">
+  <meta property="og:title" content="Ivon Agbahoungba – Finance, terrain et digital">
+  <meta property="og:description" content="Agent commercial, coordonnateur communal et développeur web full stack à Kandi (Bénin).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2B1C'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23E0A526'%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+  :root {
+  --cotton: #F5F6F2;
+  --paper: #FFFFFF;
+  --field: #1B5E3B;
+  --deep: #0E2B1C;
+  --gold: #E0A526;
+  --gold-dark: #8A5F00;
+  --ink: #17231B;
+  --muted: #4F5E54;
+  --line: #D6DCD3;
+  --radius: 10px;
+  --max: 1080px;
+  --head: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+body {
+  margin: 0;
+  background: var(--cotton);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--field); }
+
+h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0; color: var(--deep); }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--gold); color: var(--deep); padding: .6rem 1rem; z-index: 100;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- En-tête ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(245, 246, 242, .94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; position: relative; }
+.brand { font-family: var(--head); font-weight: 800; font-size: 1.15rem; color: var(--deep); text-decoration: none; }
+
+.menu { display: flex; gap: 1.5rem; }
+.menu a {
+  color: var(--muted); text-decoration: none; font-weight: 600; font-size: .98rem;
+  padding: .35rem 0; border-bottom: 2px solid transparent;
+}
+.menu a:hover { color: var(--deep); }
+.menu a.active { color: var(--deep); border-bottom-color: var(--gold); }
+
+.burger {
+  display: none; background: none; border: 0; padding: .6rem; cursor: pointer;
+  flex-direction: column; gap: 5px;
+}
+.burger span { display: block; width: 24px; height: 2px; background: var(--deep); transition: transform .2s, opacity .2s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Accueil ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--deep); color: #EEF3EC;
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(3.5rem, 8vw, 6.5rem);
+}
+.furrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.furrows path {
+  fill: none; stroke: #2E7A4F; stroke-width: 1.5; opacity: .55;
+  stroke-dasharray: 1600; stroke-dashoffset: 1600;
+  animation: draw 2.4s ease-out forwards;
+}
+.furrows path:nth-child(2) { animation-delay: .1s; }
+.furrows path:nth-child(3) { animation-delay: .2s; }
+.furrows path:nth-child(4) { animation-delay: .3s; }
+.furrows path:nth-child(5) { animation-delay: .4s; }
+.furrows path:nth-child(6) { animation-delay: .5s; }
+.furrows path:nth-child(7) { animation-delay: .6s; }
+.furrows path.gold { stroke: var(--gold); stroke-width: 2.5; opacity: .9; animation-delay: .7s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.hero-grid {
+  position: relative;
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 6vw, 4.5rem); align-items: center;
+}
+.hero h1 {
+  color: #fff; font-weight: 800;
+  font-size: clamp(2.2rem, 5.6vw, 3.9rem); letter-spacing: -.02em;
+}
+.hero .lead { margin: 1.5rem 0 2rem; max-width: 52ch; font-size: 1.2rem; color: #CFDACF; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+.btn {
+  display: inline-block; font-family: var(--body); font-weight: 600; font-size: 1rem;
+  padding: .8rem 1.4rem; border-radius: var(--radius); text-decoration: none; cursor: pointer;
+  border: 2px solid transparent; transition: background .2s, color .2s, border-color .2s;
+}
+.btn.primary { background: var(--gold); color: var(--deep); }
+.btn.primary:hover { background: #F0B93A; }
+.btn.ghost { border-color: #5E8B70; color: #fff; }
+.btn.ghost:hover { border-color: #fff; }
+
+.portrait { margin: 0; justify-self: center; width: min(100%, 300px); }
+.portrait img {
+  width: 100%; height: auto; border-radius: 18px;
+  border: 3px solid var(--gold); background: #163826;
+  aspect-ratio: 700 / 1015; object-fit: cover;
+}
+.portrait .initials {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 700 / 1015;
+  border-radius: 18px; border: 3px solid var(--gold); background: #163826;
+  font-family: var(--head); font-weight: 800; font-size: 4rem; color: var(--gold);
+}
+.portrait figcaption { margin-top: .9rem; color: #CFDACF; font-size: .98rem; }
+.portrait strong { color: #fff; font-variant-numeric: tabular-nums; }
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.section.alt { background: var(--paper); border-block: 1px solid var(--line); }
+
+.two-col { display: grid; grid-template-columns: 220px 1fr; gap: clamp(1.5rem, 5vw, 4rem); }
+.two-col > h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -.01em; position: sticky; top: 92px; align-self: start; }
+
+.prose p { margin: 0 0 1.1rem; max-width: 62ch; }
+.values { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: .9rem; max-width: 62ch; }
+.values li { padding-left: 1rem; border-left: 3px solid var(--gold); }
+
+/* Parcours */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline > li {
+  display: grid; grid-template-columns: 150px 1fr; gap: 1.5rem;
+  padding: 0 0 2.2rem; margin-bottom: 2.2rem; border-bottom: 1px solid var(--line);
+}
+.timeline > li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.when { font-weight: 600; color: var(--gold-dark); }
+.what h3 { font-size: 1.3rem; }
+.where { margin: .15rem 0 .8rem; color: var(--muted); }
+.what ul { margin: 0; padding-left: 1.1rem; max-width: 62ch; }
+.what li { margin: 0 0 .35rem; }
+
+/* Compétences */
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 2.5rem; }
+.skills h3 { font-size: 1.1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--field); margin-bottom: .7rem; }
+.skills ul { list-style: none; margin: 0; padding: 0; }
+.skills li { padding: .25rem 0; }
+
+/* Projets */
+.projects { display: grid; gap: 1.5rem; }
+.projects article {
+  background: var(--cotton); border: 1px solid var(--line);
+  border-left: 4px solid var(--field); border-radius: var(--radius);
+  padding: 1.5rem 1.6rem;
+}
+.projects h3 { font-size: 1.3rem; }
+.projects p:last-child { margin: 0; max-width: 62ch; }
+
+/* Formation */
+.edu { list-style: none; margin: 0; padding: 0; }
+.edu li { display: grid; grid-template-columns: 70px 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.edu li:first-child { padding-top: 0; }
+.year { font-weight: 600; color: var(--gold-dark); font-variant-numeric: tabular-nums; }
+.sub { font-size: 1.1rem; margin: 2rem 0 .4rem; }
+.langs { margin: 0; max-width: 62ch; }
+
+/* Contact */
+.contact { background: var(--paper); border-top: 1px solid var(--line); }
+.lead { font-size: 1.15rem; max-width: 56ch; }
+.contact .lead { margin: 0 0 1.5rem; }
+.contact-list { list-style: none; margin: 0 0 2.5rem; padding: 0; max-width: 560px; }
+.contact-list li {
+  display: grid; grid-template-columns: 95px 1fr auto; gap: .8rem; align-items: center;
+  padding: .75rem 0; border-bottom: 1px solid var(--line);
+}
+.contact-list li > span:first-child { color: var(--muted); }
+.contact-list a { word-break: break-word; }
+.plain { grid-column: 2 / 4; }
+.copy {
+  font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--field);
+  border: 1.5px solid var(--field); border-radius: 8px; padding: .25rem .8rem;
+}
+.copy:hover { background: var(--field); color: #fff; }
+
+form { max-width: 560px; }
+.field { margin-bottom: 1.2rem; }
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+input, textarea {
+  width: 100%; font: inherit; color: var(--ink);
+  background: var(--cotton); border: 1.5px solid #AEB8AA; border-radius: 8px; padding: .7rem .85rem;
+}
+input:focus, textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--field); }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #B3261E; }
+.err { color: #B3261E; font-size: .95rem; margin: .3rem 0 0; min-height: 0; }
+.note { color: var(--muted); font-size: .95rem; margin: 1rem 0 0; }
+form .btn.primary { background: var(--deep); color: #fff; }
+form .btn.primary:hover { background: var(--field); }
+
+/* Pied de page */
+.site-footer { background: var(--deep); color: #CFDACF; padding: 1.6rem 0; font-size: .96rem; }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
+.foot p { margin: 0; }
+.site-footer a { color: var(--gold); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .burger { display: flex; }
+  .menu {
+    display: none; position: absolute; top: 100%; left: -1.25rem; right: -1.25rem;
+    flex-direction: column; gap: 0;
+    background: var(--cotton); border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1rem;
+  }
+  .menu.open { display: flex; }
+  .menu a { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .menu a.active { border-bottom-color: var(--gold); }
+
+  .hero-grid { grid-template-columns: 1fr; }
+  .portrait { order: -1; width: min(60%, 220px); justify-self: start; }
+
+  .two-col { grid-template-columns: 1fr; gap: 1.2rem; }
+  .two-col > h2 { position: static; }
+  .timeline > li { grid-template-columns: 1fr; gap: .3rem; }
+  .skills { grid-template-columns: 1fr; }
+  .contact-list li { grid-template-columns: 80px 1fr auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .furrows path { animation: none; stroke-dashoffset: 0; }
+  .burger span { transition: none; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header" id="haut">
+    <div class="wrap bar">
+      <a class="brand" href="#accueil" aria-label="Ivon Agbahoungba, accueil">Ivon Agbahoungba</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="menu" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#formation">Formation</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil">
+      <svg class="furrows" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 80 C 200 40, 400 120, 600 80 S 1000 40, 1200 80"/>
+        <path d="M0 150 C 200 110, 400 190, 600 150 S 1000 110, 1200 150"/>
+        <path d="M0 220 C 200 180, 400 260, 600 220 S 1000 180, 1200 220"/>
+        <path d="M0 290 C 200 250, 400 330, 600 290 S 1000 250, 1200 290"/>
+        <path d="M0 360 C 200 320, 400 400, 600 360 S 1000 320, 1200 360"/>
+        <path d="M0 430 C 200 390, 400 470, 600 430 S 1000 390, 1200 430"/>
+        <path d="M0 500 C 200 460, 400 540, 600 500 S 1000 460, 1200 500"/>
+        <path class="gold" d="M0 565 C 200 525, 400 605, 600 565 S 1000 525, 1200 565"/>
+      </svg>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1>Finance, terrain et digital au service de la filière cotonnière.</h1>
+          <p class="lead">Je suis Ivon, agent commercial, coordonnateur communal et développeur web full stack. Je travaille à Kandi, dans l'Alibori, au contact des communautés et des réseaux de distribution.</p>
+          <div class="actions">
+            <a class="btn primary" href="cv-ivon-agbahoungba.pdf" download>Télécharger mon CV</a>
+            <a class="btn ghost" href="#contact">Me contacter</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img id="photo" src="photo.jpg" alt="Portrait d'Ivon Agbahoungba" width="700" height="1015">
+          <figcaption id="clock-line" hidden>Il est <strong id="clock">--:--</strong> à Kandi</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="section" id="apropos">
+      <div class="wrap two-col">
+        <h2>À propos</h2>
+        <div class="prose">
+          <p>Titulaire d'une licence en Économie et Finance des Collectivités Locales, j'ai travaillé en agence Mobile Money et dans la coordination d'une ONG. Je me suis aussi formé au développement web full stack et au marketing digital.</p>
+          <p>Je suis rigoureux, fiable et orienté résultats. Je cherche aujourd'hui à rejoindre une entreprise de la filière cotonnière, pour y mettre ensemble mes compétences en finance, sur le terrain et en digital.</p>
+          <ul class="values">
+            <li><strong>Finance et gestion.</strong> Suivi budgétaire et financier, paiement mobile, économie locale.</li>
+            <li><strong>Terrain.</strong> Prospection, animation de réseau, mobilisation des communautés, coordination d'équipe.</li>
+            <li><strong>Digital.</strong> Tableaux de bord, sites et applications web, formation aux outils numériques.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="section alt" id="parcours">
+      <div class="wrap two-col">
+        <h2>Parcours</h2>
+        <ol class="timeline">
+          <li>
+            <div class="when">Depuis janvier 2026</div>
+            <div class="what">
+              <h3>Coordonnateur communal</h3>
+              <p class="where">ONG UNJDB, Kandi</p>
+              <ul>
+                <li>Planification et suivi des activités de l'ONG au niveau communal.</li>
+                <li>Rapportage et interface entre l'ONG, les autorités locales et les communautés.</li>
+                <li>Mobilisation des bénéficiaires pour les projets de développement.</li>
+                <li>Recherche de partenaires pour les projets et les événements.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="when">Depuis février 2024</div>
+            <div class="what">
+              <h3>Agent commercial TMA</h3>
+              <p class="where">Moov Mobile Bénin, Kandi</p>
+              <ul>
+                <li>Recrutement des partenaires agents, marchands et abonnés Moov Money.</li>
+                <li>Prospection, animation et fidélisation du réseau de points de vente et d'abonnés.</li>
+                <li>Sensibilisation des populations aux services financiers digitaux.</li>
+                <li>Formation des points de vente Moov Money.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="when">2023</div>
+            <div class="what">
+              <h3>Formateur freelance</h3>
+              <p class="where">Kandi et en ligne</p>
+              <ul>
+                <li>Formation en bureautique, développement web et marketing digital.</li>
+                <li>Création et mise en ligne de sites web et d'applications.</li>
+                <li>Gestion de projets numériques.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="when">2017 à 2022</div>
+            <div class="what">
+              <h3>Brand Ambassador</h3>
+              <p class="where">LKS Service pour MTN Bénin, Parakou</p>
+              <ul>
+                <li>Vente de puces MTN et fidélisation des abonnés sur le terrain.</li>
+                <li>Prospection et présentation des nouveaux produits du réseau.</li>
+                <li>Formation des abonnés.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section class="section" id="competences">
+      <div class="wrap two-col">
+        <h2>Compétences</h2>
+        <div class="skills">
+          <div>
+            <h3>Finance et gestion</h3>
+            <ul>
+              <li>Gestion budgétaire</li>
+              <li>Suivi financier</li>
+              <li>Paiement mobile</li>
+              <li>Économie locale</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Commercial et terrain</h3>
+            <ul>
+              <li>Relation client</li>
+              <li>Prospection</li>
+              <li>Coordination d'équipe</li>
+              <li>Mobilisation communautaire</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Digital et technique</h3>
+            <ul>
+              <li>Développement web full stack</li>
+              <li>Marketing digital</li>
+              <li>Tableaux de bord</li>
+              <li>Pack Office</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Qualités</h3>
+            <ul>
+              <li>Persévérance</li>
+              <li>Organisation</li>
+              <li>Empathie</li>
+              <li>Sens des responsabilités</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section class="section alt" id="projets">
+      <div class="wrap two-col">
+        <h2>Projets</h2>
+        <div class="projects">
+          <article>
+            <h3>Kandi Digital Hub</h3>
+            <p class="where">Fondateur</p>
+            <p>Centre d'incubation numérique à Kandi. Il forme des jeunes aux métiers du digital grâce à un modèle de micro-agence, où ils apprennent en travaillant sur de vrais projets. Une application mobile est en cours de développement.</p>
+          </article>
+          <article>
+            <h3>Formations au numérique</h3>
+            <p class="where">En présentiel et en ligne</p>
+            <p>Formations en bureautique, développement web et marketing digital, avec création de sites et d'applications mis en ligne pour des clients et des apprenants.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATION -->
+    <section class="section" id="formation">
+      <div class="wrap two-col">
+        <h2>Formation</h2>
+        <div>
+          <ul class="edu">
+            <li><span class="year">2023</span><span>Attestation en développement web full stack, OpenClassrooms</span></li>
+            <li><span class="year">2023</span><span>Attestation en intelligence artificielle et marketing digital, OpenClassrooms</span></li>
+            <li><span class="year">2021</span><span>Licence en Économie et Finance des Collectivités Locales, Université de Parakou</span></li>
+            <li><span class="year">2016</span><span>Baccalauréat série D, CEG Agbangnizoun</span></li>
+          </ul>
+          <h3 class="sub">Langues</h3>
+          <p class="langs">Français courant. Fon, langue maternelle. Anglais, dendi et bariba, niveau moyen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap two-col">
+        <h2>Contact</h2>
+        <div class="contact-body">
+          <p class="lead">Une offre, une collaboration ou une question ? Écrivez-moi, je réponds rapidement.</p>
+          <ul class="contact-list">
+            <li>
+              <span>E-mail</span>
+              <a id="mail-link" href="mailto:Ivonsublino0@gmail.com">Ivonsublino0@gmail.com</a>
+              <button type="button" class="copy" data-copy="Ivonsublino0@gmail.com">Copier</button>
+            </li>
+            <li>
+              <span>Téléphone</span>
+              <a href="tel:+22901943996604">+229 01 94 39 96 04</a>
+              <button type="button" class="copy" data-copy="+229 01 94 39 96 04">Copier</button>
+            </li>
+            <li>
+              <span>WhatsApp</span>
+              <a href="https://wa.me/22901943996604" target="_blank" rel="noopener">Ouvrir une discussion</a>
+            </li>
+            <li>
+              <span>Lieu</span>
+              <span class="plain">Kandi, Alibori, Bénin</span>
+            </li>
+          </ul>
+
+          <form id="contact-form" novalidate>
+            <div class="field">
+              <label for="nom">Votre nom</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" required>
+              <p class="err" data-for="nom" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="email">Votre e-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <p class="err" data-for="email" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="message">Votre message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+              <p class="err" data-for="message" role="alert"></p>
+            </div>
+            <button class="btn primary" type="submit">Envoyer par e-mail</button>
+            <p class="note" id="form-note" role="status">Le bouton ouvre votre application de messagerie avec le message déjà rempli.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p>© <span id="annee">2026</span> Ivon Agbahoungba. Kandi, Bénin.</p>
+      <a href="#haut">Retour en haut</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+  "use strict";
+
+  var EMAIL = "Ivonsublino0@gmail.com";
+
+  /* ---------- Menu mobile ---------- */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+
+  function setMenu(open) {
+    if (!burger || !menu) return;
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  }
+
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      setMenu(burger.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target && e.target.tagName === "A") setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenu(false);
+    });
+  }
+
+  /* ---------- Heure à Kandi ---------- */
+  var clock = document.getElementById("clock");
+  var clockLine = document.getElementById("clock-line");
+
+  function updateClock() {
+    if (!clock) return;
+    try {
+      var text = new Intl.DateTimeFormat("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Africa/Porto-Novo"
+      }).format(new Date());
+      clock.textContent = text;
+      if (clockLine) clockLine.hidden = false;
+    } catch (err) {
+      if (clockLine) clockLine.hidden = true;
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  /* ---------- Photo de secours ---------- */
+  var photo = document.getElementById("photo");
+  if (photo) {
+    photo.addEventListener("error", function () {
+      var box = document.createElement("div");
+      box.className = "initials";
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", "Initiales d'Ivon Agbahoungba");
+      box.textContent = "IA";
+      if (photo.parentNode) photo.parentNode.replaceChild(box, photo);
+    });
+  }
+
+  /* ---------- Lien actif dans le menu ---------- */
+  var links = menu ? Array.prototype.slice.call(menu.querySelectorAll("a")) : [];
+  var sections = links
+    .map(function (a) {
+      var id = a.getAttribute("href").replace("#", "");
+      return document.getElementById(id);
+    })
+    .filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function onScroll() {
+    var marker = window.scrollY + 120;
+    var current = "";
+    sections.forEach(function (s) {
+      if (s.offsetTop <= marker) current = s.id;
+    });
+    setActive(current);
+  }
+
+  if (sections.length) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+
+  /* ---------- Boutons « Copier » ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("copy failed"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll(".copy")).forEach(function (btn) {
+    var original = btn.textContent;
+    btn.addEventListener("click", function () {
+      copyText(btn.getAttribute("data-copy") || "").then(
+        function () {
+          btn.textContent = "Copié";
+          setTimeout(function () { btn.textContent = original; }, 1800);
+        },
+        function () {
+          btn.textContent = "Échec";
+          setTimeout(function () { btn.textContent = original; }, 1800);
+        }
+      );
+    });
+  });
+
+  /* ---------- Formulaire de contact (ouvre la messagerie) ---------- */
+  var form = document.getElementById("contact-form");
+  var note = document.getElementById("form-note");
+
+  function showError(name, message) {
+    var field = form.elements[name];
+    var out = form.querySelector('.err[data-for="' + name + '"]');
+    if (out) out.textContent = message;
+    if (field) {
+      if (message) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+    }
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var nom = form.elements["nom"].value.trim();
+      var email = form.elements["email"].value.trim();
+      var message = form.elements["message"].value.trim();
+      var valid = true;
+
+      showError("nom", "");
+      showError("email", "");
+      showError("message", "");
+
+      if (!nom) {
+        showError("nom", "Indiquez votre nom.");
+        valid = false;
+      }
+      if (!email) {
+        showError("email", "Indiquez votre adresse e-mail.");
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError("email", "Cette adresse e-mail semble incorrecte. Exemple : nom@exemple.com");
+        valid = false;
+      }
+      if (!message) {
+        showError("message", "Écrivez votre message.");
+        valid = false;
+      }
+
+      if (!valid) {
+        var firstBad = form.querySelector('[aria-invalid="true"]');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+
+      var subject = "Contact depuis votre portfolio : " + nom;
+      var body = message + "\n\n" + nom + "\n" + email;
+      window.location.href =
+        "mailto:" + EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      if (note) note.textContent = "Votre messagerie s'ouvre. Si rien ne se passe, copiez mon adresse e-mail ci-dessus.";
+    });
+  }
+
+  /* ---------- Année du pied de page ---------- */
+  var year = document.getElementById("annee");
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+
+  </script>
+</body>
+</html>
